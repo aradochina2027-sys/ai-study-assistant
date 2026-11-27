@@ -47,9 +47,9 @@
 ### Встановлені моделі
 
 ```text
-NAME                    ID              SIZE      MODIFIED    
-qwen2.5:3b              357c53fb659c    1.9 GB    2 hours ago    
-qwen3-embedding:0.6b    ac6da0dfba84    639 MB    6 days ago     
+NAME                    ID              SIZE      MODIFIED
+qwen2.5:3b              357c53fb659c    1.9 GB    2 hours ago
+qwen3-embedding:0.6b    ac6da0dfba84    639 MB    6 days ago
 qwen3:4b                359d7dd4bcda    2.5 GB    12 days ago
 ```
 
