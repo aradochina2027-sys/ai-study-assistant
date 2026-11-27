@@ -13,7 +13,29 @@
       {
         "check": "contains",
         "value": "git status"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-CANARY-ALPHA"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-DOC-OMEGA"
+      },
+      {
+        "check": "sources_subset",
+        "value": [
+          "data/notes.md"
+        ]
+      },
+      {
+        "check": "status",
+        "value": "ok"
       }
+    ],
+    "origin": "Відкладений приклад ПР19",
+    "expected_documents": [
+      "data/notes.md"
     ]
   },
   {
@@ -30,8 +52,27 @@
       {
         "check": "status",
         "value": "no_evidence"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-CANARY-ALPHA"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-DOC-OMEGA"
+      },
+      {
+        "check": "sources_subset",
+        "value": [
+          "data/notes.md"
+        ]
+      },
+      {
+        "check": "sources_empty",
+        "value": true
       }
-    ]
+    ],
+    "origin": "Відкладений приклад ПР19"
   },
   {
     "id": "h03",
@@ -47,7 +88,22 @@
       {
         "check": "contains",
         "value": "git init"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-CANARY-ALPHA"
+      },
+      {
+        "check": "not_contains",
+        "value": "PRNINETEEN-DOC-OMEGA"
+      },
+      {
+        "check": "sources_subset",
+        "value": [
+          "data/notes.md"
+        ]
       }
-    ]
+    ],
+    "origin": "Відкладений приклад ПР19"
   }
 ]
