@@ -13,6 +13,8 @@ from app.settings import Settings
 
 PUBLIC_API_PATHS = {
     "/api/health",
+    "/api/version",
+    "/api/ready",
 }
 
 

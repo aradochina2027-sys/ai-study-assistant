@@ -41,6 +41,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 
 from app.access import install_access_protection
+from app.readiness import readiness_report
 from app.budget import DailyBudget
 from app.gateway import Gateway
 from app.models import (
@@ -63,7 +64,9 @@ from app.storage import SQLiteStorage
 from app.telemetry import Telemetry
 
 
-def load_rate_limit_config() -> tuple[int, float]:
+def load_rate_limit_config(
+    default_max_requests: int = 30,
+) -> tuple[int, float]:
     """
     ПР18 — параметри власного ліміту.
 
@@ -80,7 +83,7 @@ def load_rate_limit_config() -> tuple[int, float]:
     max_requests = int(
         os.getenv(
             "STUDYAI_RATE_LIMIT_MAX",
-            "30",
+            str(default_max_requests),
         )
     )
 
@@ -130,7 +133,9 @@ def create_app(
     settings.validate()
 
     max_requests, window_s = (
-        load_rate_limit_config()
+        load_rate_limit_config(
+            5 if settings.is_production else 30
+        )
     )
 
     # ==========================================
@@ -488,6 +493,47 @@ def create_app(
     # ==========================================
     # 15. GET /api/health
     # ==========================================
+
+    @api.get(
+        "/api/version",
+        include_in_schema=False,
+    )
+    def deployment_version():
+        prompt = Path(settings.prompt_file)
+
+        return {
+            "version": settings.app_version,
+            "git_commit": settings.git_commit,
+            "environment": settings.app_env,
+            "provider": settings.llm_provider,
+            "model": settings.llm_model,
+            "prompt_version": prompt.stem,
+            "prompt_sha256": hashlib.sha256(
+                prompt.read_bytes()
+            ).hexdigest(),
+            "rag_enabled": settings.rag_enabled,
+            "access_protected": settings.is_production,
+        }
+
+    @api.get(
+        "/api/ready",
+        include_in_schema=False,
+    )
+    def deployment_ready():
+        report = readiness_report(
+            settings,
+            storage,
+        )
+
+        return JSONResponse(
+            content=report,
+            status_code=(
+                200 if report["ready"] else 503
+            ),
+            headers={
+                "Cache-Control": "no-store"
+            },
+        )
 
     @api.get("/api/health")
     def health():
