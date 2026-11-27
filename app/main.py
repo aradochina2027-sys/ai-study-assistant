@@ -40,6 +40,7 @@ from fastapi import (
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 
+from app.access import install_access_protection
 from app.budget import DailyBudget
 from app.gateway import Gateway
 from app.models import (
@@ -255,7 +256,13 @@ def create_app(
             "та захистом від збоїв."
         ),
         version=settings.app_version,
+        debug=False,
+        docs_url=None if settings.is_production else '/docs',
+        redoc_url=None if settings.is_production else '/redoc',
+        openapi_url=None if settings.is_production else '/openapi.json',
     )
+
+    install_access_protection(api, settings)
 
     # Компоненти для автоматизованих тестів.
     api.state.service = service

@@ -251,7 +251,7 @@ def test_launcher_uses_single_worker(
     ).status == "failed"
 
 
-def test_production_blocked_until_protected(
+def test_production_launcher_uses_single_worker(
     startup_settings,
     monkeypatch,
 ):
@@ -267,11 +267,31 @@ def test_production_blocked_until_protected(
         lambda: settings,
     )
 
-    with pytest.raises(
-        RuntimeError,
-        match="Production access protection",
-    ):
-        run.main()
+    monkeypatch.setenv(
+        "GIT_COMMIT",
+        "test-commit",
+    )
+
+    calls = []
+
+    monkeypatch.setattr(
+        run.uvicorn,
+        "run",
+        lambda *args, **kwargs: calls.append(
+            (args, kwargs)
+        ),
+    )
+
+    run.main()
+
+    assert len(calls) == 1
+
+    args, kwargs = calls[0]
+
+    assert args == ("app.main:app",)
+    assert kwargs["workers"] == 1
+    assert kwargs["reload"] is False
+    assert kwargs["host"] == "127.0.0.1"
 
 
 def test_launcher_rejects_public_binding(

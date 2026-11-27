@@ -1400,6 +1400,65 @@
     hidden
   ></div>
 
+
+  <dialog id="pr20AccessDialog"
+    style="width:min(420px,90vw);
+           padding:28px;
+           border:1px solid #64748b;
+           border-radius:18px;
+           background:#172033;
+           color:#f8fafc;
+           box-shadow:0 20px 70px #0008;">
+
+    <form method="dialog">
+      <h2 style="margin-top:0;">Доступ до StudyAI</h2>
+
+      <p style="color:#cbd5e1;">Введіть демонстраційний код доступу для роботи з AI-помічником.</p>
+
+      <label for="pr20DemoToken">Код доступу</label>
+
+      <input
+        id="pr20DemoToken"
+        type="password"
+        autocomplete="off"
+        minlength="32"
+        maxlength="128"
+        required
+        autofocus
+        style="box-sizing:border-box;
+               width:100%;
+               padding:12px;
+               margin:10px 0 20px;
+               border:1px solid #64748b;
+               border-radius:10px;
+               background:#0f172a;
+               color:white;"
+      >
+
+      <div style="display:flex;
+                  justify-content:flex-end;
+                  gap:10px;">
+
+        <button
+          value="cancel"
+          formnovalidate
+          style="padding:10px 16px;
+                 border-radius:9px;
+                 border:1px solid #64748b;
+                 background:transparent;
+                 color:white;">Скасувати</button>
+
+        <button
+          value="accept"
+          style="padding:10px 16px;
+                 border:0;
+                 border-radius:9px;
+                 background:#6366f1;
+                 color:white;">Увійти</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     "use strict";
 
@@ -1619,14 +1678,133 @@
     // 5. API-запити
     // ==========================================
 
+
+    // ??20 ? ??????????????? ??????.
+
+    let demoToken = "";
+    let pendingDemoToken = null;
+
+    function requestDemoToken() {
+      if (pendingDemoToken) {
+        return pendingDemoToken;
+      }
+
+      const dialog = document.getElementById(
+        "pr20AccessDialog"
+      );
+
+      const input = document.getElementById(
+        "pr20DemoToken"
+      );
+
+      input.value = "";
+      dialog.returnValue = "";
+
+      pendingDemoToken = new Promise((resolve) => {
+        dialog.addEventListener("close", () => {
+          const value =
+            dialog.returnValue === "accept"
+              ? input.value.trim()
+              : "";
+
+          input.value = "";
+          pendingDemoToken = null;
+          resolve(value);
+        }, { once: true });
+
+        dialog.showModal();
+      });
+
+      return pendingDemoToken;
+    }
+
+    async function protectedFetch(
+      url,
+      options = {}
+    ) {
+      const target = new URL(
+        url,
+        window.location.href
+      );
+
+      const protectedRoute =
+        target.origin === window.location.origin &&
+        target.pathname.startsWith("/api/") &&
+        target.pathname !== "/api/health" &&
+        target.pathname !== "/api/version";
+
+      if (!protectedRoute) {
+        return fetch(url, {
+          cache: "no-store",
+          ...options
+        });
+      }
+
+      function send(token) {
+        const headers = new Headers(
+          options.headers || {}
+        );
+
+        if (token) {
+          headers.set(
+            "X-Demo-Token",
+            token
+          );
+        }
+
+        return fetch(url, {
+          ...options,
+          headers,
+          cache: "no-store",
+          redirect: "error"
+        });
+      }
+
+      const originalToken = demoToken;
+
+      let response = await send(
+        originalToken
+      );
+
+      if (response.status !== 401) {
+        return response;
+      }
+
+      if (demoToken === originalToken) {
+        demoToken = "";
+      }
+
+      const enteredToken =
+        demoToken || await requestDemoToken();
+
+      if (!enteredToken) {
+        return response;
+      }
+
+      demoToken = enteredToken;
+
+      response = await send(
+        enteredToken
+      );
+
+      if (
+        response.status === 401 &&
+        demoToken === enteredToken
+      ) {
+        demoToken = "";
+      }
+
+      return response;
+    }
+
     async function requestJson(url, options = {}) {
       let response;
 
       try {
-        response = await fetch(url, {
-          cache: "no-store",
-          ...options
-        });
+        response = await protectedFetch(
+          url,
+          options
+        );
       } catch {
         const error = new Error(
           "Немає з'єднання із сервером. " +

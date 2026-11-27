@@ -14,11 +14,6 @@ from app.settings import load_settings
 
 
 def resolve_git_commit() -> str:
-    """
-    Отримує ідентифікатор поточної
-    версії застосунку.
-    """
-
     try:
         result = subprocess.run(
             ["git", "rev-parse", "HEAD"],
@@ -42,15 +37,6 @@ def resolve_git_commit() -> str:
 
 def main():
     settings = load_settings()
-
-    # Production буде дозволено після
-    # підключення захисту HTTP-маршрутів.
-
-    if settings.is_production:
-        raise RuntimeError(
-            "Production access protection "
-            "has not been enabled yet"
-        )
 
     if settings.app_host not in {
         "127.0.0.1",
@@ -79,6 +65,14 @@ def main():
     print("Recovered requests:", recovered)
     print("Workers: 1")
     print("Auto reload: disabled")
+
+    print(
+        "Access protection:",
+        "enabled"
+        if settings.is_production
+        else "development mode",
+    )
+
     print(
         "Address:",
         f"http://{settings.app_host}:{settings.port}",
