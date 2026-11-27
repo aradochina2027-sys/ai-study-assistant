@@ -8,18 +8,72 @@ from app.settings import Settings
 
 
 def read_template(settings: Settings):
-    raw = Path(settings.prompt_file).read_text(
-        encoding="utf-8"
+    path = Path(settings.prompt_file)
+
+    raw = path.read_text(
+        encoding="utf-8-sig"
     )
 
-    header, body = raw.split("\n---\n", 1)
+    parts = re.split(
+        r"(?m)^[ \t]*---[ \t]*$",
+        raw,
+        maxsplit=1,
+    )
+
+    if len(parts) != 2:
+        raise ValueError(
+            f"Prompt separator not found: {path}"
+        )
+
+    header, body = parts
+
     params = {}
 
-    for line in header.splitlines():
-        key, value = line.split(":", 1)
-        params[key.strip()] = value.strip()
+    for line_number, line in enumerate(
+        header.splitlines(),
+        start=1,
+    ):
+        line = line.strip()
 
-    return params, body
+        # Ignore empty lines and comments.
+        if not line or line.startswith("#"):
+            continue
+
+        if ":" not in line:
+            raise ValueError(
+                f"Invalid prompt header at line "
+                f"{line_number}: {line!r}"
+            )
+
+        key, value = line.split(":", 1)
+
+        key = key.strip()
+        value = value.strip()
+
+        if not key or not value:
+            raise ValueError(
+                f"Empty prompt parameter at line "
+                f"{line_number}"
+            )
+
+        if key in params:
+            raise ValueError(
+                f"Duplicate prompt parameter: {key}"
+            )
+
+        params[key] = value
+
+    if "prompt_version" not in params:
+        raise ValueError(
+            "Missing prompt_version"
+        )
+
+    if not body.strip():
+        raise ValueError(
+            "Prompt body is empty"
+        )
+
+    return params, body.lstrip("\n")
 
 
 def bound_context(
@@ -57,7 +111,9 @@ def bound_context(
 
         score = len(query_words & words)
 
-        ranked.append((score, index, block))
+        ranked.append(
+            (score, index, block)
+        )
 
     selected = []
     used = 0
@@ -73,14 +129,19 @@ def bound_context(
 
         fragment = block[:remaining]
 
-        selected.append((index, fragment))
+        selected.append(
+            (index, fragment)
+        )
 
         used += len(fragment) + 2
 
-    selected.sort(key=lambda item: item[0])
+    selected.sort(
+        key=lambda item: item[0]
+    )
 
     return "\n\n".join(
-        fragment for _, fragment in selected
+        fragment
+        for _, fragment in selected
     ) + "\n[SELECTED TO FIT CONTEXT BUDGET]"
 
 
@@ -100,8 +161,10 @@ def render_prompt(
         question,
     )
 
-    # PR19: perform substitutions only in the
-    # original trusted template, in a single pass.
+    # Single-pass substitution.
+    # Untrusted document text must not
+    # trigger additional substitutions.
+
     replacements = {
         "{{ output_schema }}": json.dumps(
             schema,
@@ -122,7 +185,9 @@ def render_prompt(
     )
 
     prompt = pattern.sub(
-        lambda match: replacements[match.group(0)],
+        lambda match: replacements[
+            match.group(0)
+        ],
         body,
     )
 
