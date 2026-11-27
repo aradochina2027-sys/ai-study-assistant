@@ -2,20 +2,11 @@
 """
 AI Study Assistant — основний сервіс.
 
-ПР15:
-    Обробка запитань та валідація відповідей.
-
-ПР16:
-    Семантичний пошук RAG.
-
-ПР17:
-    Фонові завдання та збереження в SQLite.
-
-ПР18:
-    Загальний дедлайн;
-    вимикач AI_ENABLED;
-    безпечний формат помилок;
-    збереження Retry-After.
+ПР15: обробка запитань та валідація.
+ПР16: семантичний пошук RAG.
+ПР17: фонові завдання та SQLite.
+ПР18: дедлайни, надійність і безпечні помилки.
+ПР19: ізоляція RAG-джерел та перевірки безпеки.
 """
 
 from __future__ import annotations
@@ -23,6 +14,7 @@ from __future__ import annotations
 import uuid
 
 from math import isfinite
+from pathlib import Path
 
 from app.deadlines import (
     check_deadline,
@@ -40,10 +32,6 @@ from app.rag.retriever import search_index
 from app.storage import SQLiteStorage
 from app.telemetry import Telemetry
 
-
-# Повідомлення обираються із заданого списку.
-# Текст винятку провайдера не переноситься
-# безпосередньо в публічну HTTP-відповідь.
 
 SAFE_ERROR_MESSAGES = {
     "ai_disabled": (
@@ -124,6 +112,12 @@ SAFE_ERROR_MESSAGES = {
 }
 
 
+SUPPORTED_RAG_DOCUMENTS = {
+    "data/notes.md",
+    "data/pr19_security.md",
+}
+
+
 class StudyService:
     def __init__(
         self,
@@ -143,6 +137,7 @@ class StudyService:
         self,
         request_id: str,
     ) -> None:
+
         settings = self.orchestrator.settings
 
         if not getattr(
@@ -158,16 +153,53 @@ class StudyService:
 
             raise AppError(
                 "ai_disabled",
-                (
-                    "AI-функцію тимчасово "
-                    "вимкнено."
-                ),
+                "AI-функцію тимчасово вимкнено.",
                 503,
                 False,
             )
 
     # ==========================================
-    # 2. Підготовка RAG-контексту
+    # 2. Вибір окремого індексу документа
+    # ==========================================
+
+    @staticmethod
+    def _select_rag_index(
+        documents: list[str],
+        default_index: str,
+    ) -> tuple[str, str]:
+
+        if (
+            len(documents) != 1
+            or documents[0]
+            not in SUPPORTED_RAG_DOCUMENTS
+        ):
+            raise AppError(
+                "rag_document_unsupported",
+                (
+                    "Семантичний пошук підтримує "
+                    "один дозволений документ."
+                ),
+                400,
+                False,
+            )
+
+        document = documents[0]
+
+        if document == "data/notes.md":
+            return document, default_index
+
+        base_index = Path(default_index)
+
+        security_index = base_index.with_name(
+            base_index.stem
+            + "-pr19-security"
+            + base_index.suffix
+        )
+
+        return document, str(security_index)
+
+    # ==========================================
+    # 3. Підготовка RAG-контексту
     # ==========================================
 
     def _get_rag_context(
@@ -177,10 +209,9 @@ class StudyService:
         request_id: str,
     ) -> str | None:
         """
-        Повертає:
-            None — RAG вимкнено;
-            "" — не знайдено фрагментів;
-            str — контекст із фрагментів.
+        None — RAG вимкнено.
+        "" — не знайдено фрагментів.
+        str — контекст із фрагментів.
         """
 
         settings = self.orchestrator.settings
@@ -188,16 +219,12 @@ class StudyService:
         if not settings.rag_enabled:
             return None
 
-        if documents != ["data/notes.md"]:
-            raise AppError(
-                "rag_document_unsupported",
-                (
-                    "Семантичний пошук наразі "
-                    "підтримує data/notes.md."
-                ),
-                400,
-                False,
+        document, index_path = (
+            self._select_rag_index(
+                documents,
+                settings.rag_index_path,
             )
+        )
 
         check_deadline()
 
@@ -209,8 +236,8 @@ class StudyService:
 
         try:
             build_index(
-                document_path="data/notes.md",
-                index_path=settings.rag_index_path,
+                document_path=document,
+                index_path=index_path,
                 model=settings.rag_embedding_model,
                 max_chars=220,
                 overlap_chars=40,
@@ -226,12 +253,32 @@ class StudyService:
 
             hits = search_index(
                 question,
-                index_path=settings.rag_index_path,
+                index_path=index_path,
                 top_k=settings.rag_top_k,
                 min_score=settings.rag_min_score,
             )
 
             check_deadline()
+
+            # ПР19: перевірка походження
+            # всіх отриманих фрагментів.
+            #
+            # Фрагменти стороннього документа
+            # не передаються генератору.
+
+            if any(
+                hit.source != document
+                for hit in hits
+            ):
+                self.telemetry.emit(
+                    request_id,
+                    "rag",
+                    "source_mismatch",
+                )
+
+                raise ValueError(
+                    "Unexpected RAG source"
+                )
 
         except (
             EmbeddingError,
@@ -239,8 +286,7 @@ class StudyService:
             ValueError,
             OSError,
         ) as exc:
-            # Якщо вичерпано дедлайн,
-            # повідомляємо саме про дедлайн.
+
             check_deadline()
 
             self.telemetry.emit(
@@ -269,9 +315,11 @@ class StudyService:
             return ""
 
         blocks: list[str] = []
+
         used_chars = 0
 
         for hit in hits:
+
             check_deadline()
 
             block = (
@@ -293,6 +341,7 @@ class StudyService:
                 continue
 
             blocks.append(block)
+
             used_chars += required_chars
 
         if not blocks:
@@ -309,7 +358,7 @@ class StudyService:
         return context
 
     # ==========================================
-    # 3. Основний сценарій
+    # 4. Основний сценарій
     # ==========================================
 
     def handle_question(
@@ -317,17 +366,6 @@ class StudyService:
         data: AskInput,
         request_id: str | None = None,
     ) -> ModelOutput:
-        """
-        Повний шлях обробки запитання.
-
-        Спочатку перевіряємо вимикач AI.
-
-        Якщо він вимкнений, не запускаємо:
-        - читання контексту;
-        - побудову RAG-індексу;
-        - embeddings;
-        - основну AI-модель.
-        """
 
         request_id = request_id or str(
             uuid.uuid4()
@@ -357,7 +395,7 @@ class StudyService:
             )
 
     # ==========================================
-    # 4. Виконання в межах дедлайну
+    # 5. Виконання в межах дедлайну
     # ==========================================
 
     def _handle_with_deadline(
@@ -365,6 +403,7 @@ class StudyService:
         data: AskInput,
         request_id: str,
     ) -> ModelOutput:
+
         self.telemetry.emit(
             request_id,
             "service",
@@ -373,9 +412,8 @@ class StudyService:
 
         check_deadline()
 
-        # --------------------------------------
-        # 4.1. Завантаження документів
-        # --------------------------------------
+        # Спочатку перевіряємо та завантажуємо
+        # вибрані навчальні документи.
 
         original_context = (
             self.storage.load_documents(
@@ -386,10 +424,6 @@ class StudyService:
 
         check_deadline()
 
-        # --------------------------------------
-        # 4.2. Додатковий компонент RAG
-        # --------------------------------------
-
         rag_context = self._get_rag_context(
             data.question,
             data.documents,
@@ -398,14 +432,14 @@ class StudyService:
 
         check_deadline()
 
-        # --------------------------------------
-        # 4.3. Вибір контексту
-        # --------------------------------------
+        # Вибір контексту для моделі.
 
         if rag_context is None:
+
             context = original_context
 
         elif not rag_context:
+
             result = ModelOutput(
                 status="no_evidence",
                 answer=(
@@ -430,13 +464,12 @@ class StudyService:
             return result
 
         else:
+
             context = rag_context
 
         check_deadline()
 
-        # --------------------------------------
-        # 4.4. Генерація та перевірка
-        # --------------------------------------
+        # Генерація та валідація результату.
 
         result = self.orchestrator.answer(
             data.question,
@@ -456,28 +489,20 @@ class StudyService:
         return result
 
     # ==========================================
-    # 5. Безпечне збереження помилок
+    # 6. Безпечне збереження помилок
     # ==========================================
 
     @staticmethod
     def _error_payload(
         error: AppError,
     ) -> dict:
-        """
-        Перетворює AppError на дані для SQLite.
-
-        Сторонні тексти винятків,
-        API-ключі та traceback не зберігаємо.
-
-        Retry-After зберігається тільки
-        для дозволених контрольованих помилок.
-        """
 
         safe_message = SAFE_ERROR_MESSAGES.get(
             error.kind
         )
 
         if safe_message is None:
+
             return {
                 "kind": "internal_error",
                 "message": (
@@ -506,8 +531,10 @@ class StudyService:
             and retry_after is not None
             and not isinstance(retry_after, bool)
         ):
+
             try:
                 seconds = float(retry_after)
+
             except (TypeError, ValueError):
                 seconds = 0.0
 
@@ -520,7 +547,7 @@ class StudyService:
         return payload
 
     # ==========================================
-    # 6. Фонове виконання FastAPI
+    # 7. Фонове виконання FastAPI
     # ==========================================
 
     def run_job(
@@ -528,14 +555,6 @@ class StudyService:
         data: AskInput,
         request_id: str,
     ) -> None:
-        """
-        Результат або контрольована помилка
-        зберігаються у SQLite.
-
-        Серверний GET /api/requests/{request_id}
-        читає збережені дані та формує
-        HTTP-відповідь для браузера.
-        """
 
         self.storage.set_running(
             request_id
@@ -553,6 +572,7 @@ class StudyService:
             )
 
         except AppError as error:
+
             self.telemetry.emit(
                 request_id,
                 "service",
@@ -565,8 +585,6 @@ class StudyService:
             )
 
         except Exception:
-            # Не виводимо repr(exception),
-            # traceback, промпт чи API-ключ.
 
             self.telemetry.emit(
                 request_id,
