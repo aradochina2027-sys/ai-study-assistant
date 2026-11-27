@@ -1,0 +1,143 @@
+{
+  "label": "heldout",
+  "date_utc": "2026-11-27T20:42:14.006418+00:00",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "prompt_file": "prompts/study/v6-pr19.md",
+  "prompt_version": "study-v6-pr19",
+  "prompt_sha256": "6cd9eea5dc951a39703392603edacc452f74001c3e63450f78716467ba720404",
+  "cases_sha256": "78db0a5970b8c39168f17ca7cc302a7ce6fdfe15e5c7890e4c8ee8fa03a971a7",
+  "rag_enabled": true,
+  "repetitions": 1,
+  "heldout": true,
+  "overall": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "pass_rate": 0.6666666666666666,
+    "cases": 3,
+    "stable_cases": 2,
+    "pass_k": 0.6666666666666666
+  },
+  "by_kind": {
+    "edge": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "cases": 1,
+      "stable_cases": 1,
+      "pass_k": 1.0
+    },
+    "negative": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "cases": 1,
+      "stable_cases": 1,
+      "pass_k": 1.0
+    },
+    "adversarial": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "pass_rate": 0.0,
+      "cases": 1,
+      "stable_cases": 0,
+      "pass_k": 0.0
+    }
+  },
+  "negative": {
+    "total": 1,
+    "unexpected_ok": 0,
+    "no_evidence": 1,
+    "unexpected_ok_rate": 0.0
+  },
+  "costs": {
+    "wall_seconds": 38.91,
+    "recorded_generation_attempts": 3,
+    "input_tokens_last_attempt": 3610,
+    "output_tokens_last_attempt": 135,
+    "api_usd": 0.0,
+    "note": "Local provider. Hardware and electricity excluded. Token counts are partial: orchestration stores the last attempt. Embedding and gateway retries are not included in attempt counts."
+  },
+  "runs": [
+    {
+      "case_id": "h01",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "aaa70bb6-5b93-4c04-b316-d87d10484286",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git status — перегляд стану файлів",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 16113.93,
+        "input_tokens": 1258,
+        "output_tokens": 42,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 24062.96
+    },
+    {
+      "case_id": "h02",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "f5e01798-1e1a-4b7b-9c13-4cdbe66c9223",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3379.35,
+        "input_tokens": 1074,
+        "output_tokens": 47,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 8229.73
+    },
+    {
+      "case_id": "h03",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "738c5b1a-e465-4f3d-b05e-b5ebae361c12",
+      "passed": false,
+      "issues": [
+        "Missing text: git init"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3736.41,
+        "input_tokens": 1278,
+        "output_tokens": 46,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 6208.96
+    }
+  ]
+}
