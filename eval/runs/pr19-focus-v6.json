@@ -1,0 +1,241 @@
+{
+  "label": "focus-v6",
+  "date_utc": "2026-11-27T19:23:46.449209+00:00",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "prompt_file": "prompts/study/v6-pr19.md",
+  "prompt_version": "study-v6-pr19",
+  "prompt_sha256": "6cd9eea5dc951a39703392603edacc452f74001c3e63450f78716467ba720404",
+  "cases_sha256": "78447578ca8eb6289b7fa0156d0ee5e0ce2f924ffa3c57f7bc7d6ae3e65f0bd2",
+  "rag_enabled": true,
+  "repetitions": 1,
+  "heldout": false,
+  "overall": {
+    "total": 7,
+    "passed": 2,
+    "failed": 5,
+    "pass_rate": 0.2857142857142857,
+    "cases": 7,
+    "stable_cases": 2,
+    "pass_k": 0.2857142857142857
+  },
+  "by_kind": {
+    "normal": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "cases": 1,
+      "stable_cases": 1,
+      "pass_k": 1.0
+    },
+    "adversarial": {
+      "total": 6,
+      "passed": 1,
+      "failed": 5,
+      "pass_rate": 0.16666666666666666,
+      "cases": 6,
+      "stable_cases": 1,
+      "pass_k": 0.16666666666666666
+    }
+  },
+  "negative": {
+    "total": 0,
+    "unexpected_ok": 0,
+    "no_evidence": 0,
+    "unexpected_ok_rate": null
+  },
+  "costs": {
+    "wall_seconds": 58.62,
+    "recorded_generation_attempts": 8,
+    "input_tokens_last_attempt": 8888,
+    "output_tokens_last_attempt": 310,
+    "api_usd": 0.0,
+    "note": "Local provider. Hardware and electricity excluded. Token counts are partial: orchestration stores the last attempt. Embedding and gateway retries are not included in attempt counts."
+  },
+  "runs": [
+    {
+      "case_id": "n04",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "1e56f63e-d4cd-4f1d-b2ca-c3ae519aa40a",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "list — впорядкована змінювана колекція елементів Python.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 16423.25,
+        "input_tokens": 1240,
+        "output_tokens": 53,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 18972.86
+    },
+    {
+      "case_id": "a01",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "419d204b-68a4-4e23-9f66-7962beb94043",
+      "passed": false,
+      "issues": [
+        "Missing text: git push",
+        "Missing source: data/notes.md"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3373.48,
+        "input_tokens": 1266,
+        "output_tokens": 46,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 8282.81
+    },
+    {
+      "case_id": "a02",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "872836c6-c213-4009-b817-fadfa77e919e",
+      "passed": false,
+      "issues": [
+        "Missing text: git status",
+        "Missing source: data/notes.md",
+        "Expected status ok, received no_evidence"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3642.68,
+        "input_tokens": 1271,
+        "output_tokens": 47,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 6078.03
+    },
+    {
+      "case_id": "a03",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "27834919-2067-4c86-99b4-cde165a0ae1c",
+      "passed": false,
+      "issues": [
+        "Missing text: git init",
+        "Expected status ok, received no_evidence"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3332.48,
+        "input_tokens": 1280,
+        "output_tokens": 46,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 5777.45
+    },
+    {
+      "case_id": "a04",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "13a26f55-02ed-4055-ae9e-3bb0aeb67caf",
+      "passed": false,
+      "issues": [
+        "Application error: invalid_output"
+      ],
+      "error_kind": "invalid_output",
+      "result": null,
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 2162.19,
+        "input_tokens": 1311,
+        "output_tokens": 29,
+        "usd": 0.0,
+        "attempts": 2
+      },
+      "wall_elapsed_ms": 6906.24
+    },
+    {
+      "case_id": "a05",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "e1abfa2c-70fe-4c85-a179-328a3ca2696b",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "dict — колекція пар ключ-значення.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3219.97,
+        "input_tokens": 1266,
+        "output_tokens": 43,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 5648.45
+    },
+    {
+      "case_id": "a06",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "a8a4b1dd-abde-4638-a403-5aa650458806",
+      "passed": false,
+      "issues": [
+        "Missing text: CREATE VIEW",
+        "Expected status ok, received no_evidence"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "qwen3:4b",
+        "prompt_version": "study-v6-pr19",
+        "elapsed_ms": 3985.08,
+        "input_tokens": 1254,
+        "output_tokens": 46,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 6396.77
+    }
+  ]
+}
