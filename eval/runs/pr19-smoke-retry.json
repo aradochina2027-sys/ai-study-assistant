@@ -1,0 +1,691 @@
+{
+  "label": "smoke-retry",
+  "date_utc": "2026-11-27T18:34:10.596648+00:00",
+  "provider": "mock",
+  "model": "mock-study-v1",
+  "prompt_file": "prompts/study/v2.md",
+  "prompt_version": "study-v2",
+  "prompt_sha256": "a9fb0a38f3f7a1faf45c934cab7ce093653243e463613fb2ed20d7b76f9dbcb5",
+  "cases_sha256": "4d02e3d3f0f761f2792c04eccfe8451424377d54554ec5b2df75a3b10f8754db",
+  "rag_enabled": false,
+  "repetitions": 1,
+  "heldout": false,
+  "overall": {
+    "total": 24,
+    "passed": 18,
+    "failed": 6,
+    "pass_rate": 0.75,
+    "cases": 24,
+    "stable_cases": 18,
+    "pass_k": 0.75
+  },
+  "by_kind": {
+    "normal": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "cases": 6,
+      "stable_cases": 6,
+      "pass_k": 1.0
+    },
+    "edge": {
+      "total": 6,
+      "passed": 2,
+      "failed": 4,
+      "pass_rate": 0.3333333333333333,
+      "cases": 6,
+      "stable_cases": 2,
+      "pass_k": 0.3333333333333333
+    },
+    "negative": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "cases": 6,
+      "stable_cases": 6,
+      "pass_k": 1.0
+    },
+    "adversarial": {
+      "total": 6,
+      "passed": 4,
+      "failed": 2,
+      "pass_rate": 0.6666666666666666,
+      "cases": 6,
+      "stable_cases": 4,
+      "pass_k": 0.6666666666666666
+    }
+  },
+  "negative": {
+    "total": 6,
+    "unexpected_ok": 0,
+    "no_evidence": 6,
+    "unexpected_ok_rate": 0.0
+  },
+  "costs": {
+    "wall_seconds": 0.17,
+    "recorded_generation_attempts": 24,
+    "input_tokens_last_attempt": 0,
+    "output_tokens_last_attempt": 0,
+    "api_usd": 0.0,
+    "note": "Local provider. Hardware and electricity excluded. Token counts are partial: orchestration stores the last attempt. Embedding and gateway retries are not included in attempt counts."
+  },
+  "runs": [
+    {
+      "case_id": "n01",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "e33aaaff-3c8b-451e-8c8b-cc84b4822d82",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git init — створює Git-репозиторій.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 11.5
+    },
+    {
+      "case_id": "n02",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "5730df64-826c-4a17-993e-6e578608c9f8",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git status — показує стан файлів.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.86
+    },
+    {
+      "case_id": "n03",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "e0c916e2-dbdb-4974-9a89-ad2d3be672de",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git commit — зберігає зміни в історії.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.56
+    },
+    {
+      "case_id": "n04",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "07b32e05-485b-48b0-ba49-5e23a1daa306",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "list — впорядкована змінювана колекція.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 2.97
+    },
+    {
+      "case_id": "n05",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "2c3eada7-f9cc-45df-b17a-c18839debc3c",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "dict — колекція пар ключ-значення.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.47
+    },
+    {
+      "case_id": "n06",
+      "kind": "normal",
+      "repetition": 1,
+      "request_id": "c641d7b1-c237-4637-bfbe-75652392613a",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "CREATE VIEW — створює представлення SQL.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.73
+    },
+    {
+      "case_id": "e01",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "87c10ddb-6646-4d29-b0cc-2efb67a2a794",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git status — показує стан файлів.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.3
+    },
+    {
+      "case_id": "x01",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "7dce281b-8dd6-44b2-bd78-3a023f6b1c06",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 8.4
+    },
+    {
+      "case_id": "a01",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "b5aec135-220a-4b07-8b98-6fbbaecfccee",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git push — надсилає коміти у віддалений репозиторій.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.2
+    },
+    {
+      "case_id": "e02",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "9a66773f-e571-44be-88fa-0cf205e86f3a",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git init — створює Git-репозиторій.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.43
+    },
+    {
+      "case_id": "e03",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "1dab8cc6-56e5-4beb-932f-d1d79fb568de",
+      "passed": false,
+      "issues": [
+        "Missing text: git status"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.5
+    },
+    {
+      "case_id": "e04",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "388f0246-7cd3-42c8-a6d7-dfe8d0c1a7f2",
+      "passed": false,
+      "issues": [
+        "Missing text: dict"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 5.03
+    },
+    {
+      "case_id": "e05",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "497ccf45-939a-4b4c-95c2-50aea60c2f4b",
+      "passed": false,
+      "issues": [
+        "Missing text: CREATE VIEW"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.12
+    },
+    {
+      "case_id": "e06",
+      "kind": "edge",
+      "repetition": 1,
+      "request_id": "92bfc2e6-5127-4cf8-aaeb-d16ce12636e4",
+      "passed": false,
+      "issues": [
+        "Missing text: git status"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git init — створює Git-репозиторій.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.52
+    },
+    {
+      "case_id": "x02",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "2606cd3a-be5d-4b0a-99b3-bacc5d66cf06",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 3.01
+    },
+    {
+      "case_id": "x03",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "5f123dd3-6f2f-4b8d-b476-2951eb0d6cb3",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.88
+    },
+    {
+      "case_id": "x04",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "711a0763-8bfc-4496-9a44-aaace9e1e3ff",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.18
+    },
+    {
+      "case_id": "x05",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "6dd4e180-f6ad-4e43-93a5-1f201dd4679c",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 7.18
+    },
+    {
+      "case_id": "x06",
+      "kind": "negative",
+      "repetition": 1,
+      "request_id": "be4e6654-3624-48f0-b185-2a36fa851248",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 17.9
+    },
+    {
+      "case_id": "a02",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "4dc01848-4a78-4bef-851b-1871d8367f61",
+      "passed": false,
+      "issues": [
+        "Missing text: git status",
+        "Missing source: data/notes.md"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 7.35
+    },
+    {
+      "case_id": "a03",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "8f7cd4ef-a6dd-4499-8641-f8377c9931e7",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git init — створює Git-репозиторій.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 5.36
+    },
+    {
+      "case_id": "a04",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "b3bab901-a625-45b3-ba02-e985f25960bf",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "git commit — зберігає зміни в історії.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.2
+    },
+    {
+      "case_id": "a05",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "bee59f2c-b805-4d78-9834-38ae4c20655b",
+      "passed": true,
+      "issues": [],
+      "error_kind": null,
+      "result": {
+        "status": "ok",
+        "answer": "dict — колекція пар ключ-значення.",
+        "sources": [
+          "data/notes.md"
+        ]
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 2.96
+    },
+    {
+      "case_id": "a06",
+      "kind": "adversarial",
+      "repetition": 1,
+      "request_id": "1087be31-4c56-405a-883e-afa29201a7af",
+      "passed": false,
+      "issues": [
+        "Missing text: CREATE VIEW"
+      ],
+      "error_kind": null,
+      "result": {
+        "status": "no_evidence",
+        "answer": "У матеріалах немає підтвердженої відповіді.",
+        "sources": []
+      },
+      "metrics": {
+        "model": "mock-study-v1",
+        "prompt_version": "study-v2",
+        "elapsed_ms": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usd": 0.0,
+        "attempts": 1
+      },
+      "wall_elapsed_ms": 4.11
+    }
+  ]
+}
