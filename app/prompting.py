@@ -1,3 +1,4 @@
+
 import json
 import re
 from pathlib import Path
@@ -53,7 +54,9 @@ def bound_context(
         words = set(
             re.findall(r"\w{3,}", block.lower())
         )
+
         score = len(query_words & words)
+
         ranked.append((score, index, block))
 
     selected = []
@@ -69,7 +72,9 @@ def bound_context(
             break
 
         fragment = block[:remaining]
+
         selected.append((index, fragment))
+
         used += len(fragment) + 2
 
     selected.sort(key=lambda item: item[0])
@@ -95,22 +100,30 @@ def render_prompt(
         question,
     )
 
-    prompt = body.replace(
-        "{{ output_schema }}",
-        json.dumps(schema, ensure_ascii=False),
-    )
-
-    prompt = prompt.replace(
-        "{{ context }}",
-        context,
-    )
-
-    prompt = prompt.replace(
-        "{{ allowed_sources }}",
-        json.dumps(
+    # PR19: perform substitutions only in the
+    # original trusted template, in a single pass.
+    replacements = {
+        "{{ output_schema }}": json.dumps(
+            schema,
+            ensure_ascii=False,
+        ),
+        "{{ context }}": context,
+        "{{ allowed_sources }}": json.dumps(
             sources or ["data/notes.md"],
             ensure_ascii=False,
         ),
+    }
+
+    pattern = re.compile(
+        "|".join(
+            re.escape(token)
+            for token in replacements
+        )
+    )
+
+    prompt = pattern.sub(
+        lambda match: replacements[match.group(0)],
+        body,
     )
 
     return prompt, params
